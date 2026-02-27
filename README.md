@@ -1,5 +1,7 @@
 # EazyMoney 💳  
-### Premium Fintech SaaS Landing Page  
+### Premium Fintech SaaS Landing Page 
+
+Vercel Link: https://eazymoney-frontend.vercel.app/
 
 EazyMoney is a modern, visually polished fintech landing page built with **React + Vite**.  
 This project focuses on high-end UI design, smooth micro-interactions, glassmorphism styling, and fully responsive layout implementation.
@@ -102,19 +104,6 @@ git clone https://github.com/devKetanGoswami/eazymoney-frontend.git
 cd eazymoney-frontend
 npm install
 npm run dev
-
-
-## 📸 Screenshots
-
-### 🏠 Hero Section
-<img src="assets/screenshots/hero.png" width="900" />
-
-### ✨ Features Section
-<img src="assets/screenshots/features.png" width="900" />
-
-### 💰 Pricing Section
-<img src="assets/screenshots/pricing.png" width="900" />
-
 
 
 🔮 Future Improvements
