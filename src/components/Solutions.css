@@ -1,0 +1,115 @@
+.solutions-section {
+    width: 100%;
+    padding: 100px 0;
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+}
+
+.solutions-container {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+}
+
+.solutions-header {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.solutions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.solution-card {
+    display: flex;
+    flex-direction: column;
+    padding: 40px;
+    transition: all 0.3s ease;
+    border-top: 2px solid transparent;
+}
+
+.solution-card:hover {
+    border-top-color: var(--orb-blue);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
+}
+
+.persona-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.persona-emoji {
+    font-size: 2.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    width: 60px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.persona-title {
+    font-size: 1.6rem;
+    color: #fff;
+    font-weight: 600;
+}
+
+.persona-benefits {
+    list-style: none;
+    margin-bottom: 30px;
+    flex-grow: 1;
+}
+
+.persona-benefits li {
+    position: relative;
+    padding-left: 24px;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.persona-benefits li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--orb-blue);
+    font-weight: bold;
+}
+
+.btn-text {
+    background: transparent;
+    border: none;
+    color: var(--orb-blue);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    padding: 0;
+    transition: color 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+}
+
+.btn-text:hover {
+    color: #fff;
+    text-shadow: 0 0 10px rgba(0, 191, 255, 0.5);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .solutions-grid {
+        grid-template-columns: 1fr;
+    }
+}

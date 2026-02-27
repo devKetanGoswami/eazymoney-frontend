@@ -1,0 +1,185 @@
+.services-section {
+    width: 100%;
+    padding: 100px 0;
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+}
+
+.services-container {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+}
+
+.services-header {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.section-description {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.service-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.service-icon-wrapper {
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.service-icon {
+    font-size: 1.8rem;
+}
+
+.service-title {
+    font-size: 1.5rem;
+    color: #fff;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.service-desc {
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 30px;
+    flex-grow: 1;
+}
+
+/* Service Mockups */
+.service-mockup {
+    margin-top: auto;
+    width: 100%;
+    height: 120px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Mockup 1: Bar Chart */
+.mockup-1 {
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 0 24px;
+}
+
+.mockup-bar {
+    height: 12px;
+    border-radius: 6px;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+}
+
+/* Mockup 2: Circular Progress */
+.mockup-2 {
+    background: radial-gradient(circle at center, rgba(0, 191, 255, 0.1) 0%, transparent 70%);
+}
+
+.mockup-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: conic-gradient(rgba(0, 191, 255, 0.8) 0% 85%, rgba(255, 255, 255, 0.1) 85% 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid rgba(0, 0, 0, 0.5);
+}
+
+.mockup-circle span {
+    width: 60px;
+    height: 60px;
+    background: var(--navy-bg);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+/* Mockup 3: Line Chart */
+.mockup-3 {
+    padding: 20px;
+}
+
+.mockup-line {
+    width: 100%;
+    height: 100%;
+}
+
+/* Mockup 4: Documents */
+.mockup-4 {
+    perspective: 1000px;
+}
+
+.mockup-doc {
+    width: 60px;
+    height: 80px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.4));
+    border-radius: 8px;
+    transform: rotateY(-20deg) rotateX(10deg);
+    position: relative;
+    z-index: 2;
+    box-shadow: -10px 10px 20px rgba(0, 0, 0, 0.5);
+}
+
+.mockup-doc::after {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 30px;
+    height: 4px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 2px;
+    box-shadow: 0 12px 0 rgba(0, 0, 0, 0.2), 0 24px 0 rgba(0, 0, 0, 0.2);
+}
+
+.mockup-doc-shadow {
+    position: absolute;
+    width: 60px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    transform: rotateY(-20deg) rotateX(10deg) translateZ(-20px) translateX(20px);
+    z-index: 1;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+}

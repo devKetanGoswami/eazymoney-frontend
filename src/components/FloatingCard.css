@@ -1,0 +1,237 @@
+.floating-card-wrapper {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 40px;
+    /* Reduced from 80px */
+    min-height: 280px;
+    /* Reduced from 350px */
+}
+
+/* Background Elements (Blurred) */
+.bg-element {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 16px;
+    filter: blur(4px);
+    opacity: 0.4;
+    z-index: 1;
+    transition: all 0.5s ease;
+}
+
+.left-chart {
+    left: 15%;
+    top: 10%;
+    width: 140px;
+    height: 140px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 24px;
+}
+
+.chart-ring {
+    width: 80px;
+    height: 80px;
+    transform: rotate(-90deg);
+}
+
+.element-text {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.element-text .amt {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+.element-text .lbl {
+    font-size: 0.6rem;
+    color: var(--text-muted);
+}
+
+.bottom-savings {
+    left: 20%;
+    bottom: -10%;
+    width: 180px;
+}
+
+.saving-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.dot {
+    width: 32px;
+    height: 32px;
+    background: rgba(0, 191, 255, 0.2);
+    border-radius: 50%;
+}
+
+.details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.name {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.val {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+.right-transactions {
+    right: 15%;
+    top: 20%;
+    width: 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.tx-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.tx-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.tx-icon {
+    width: 24px;
+    height: 24px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+}
+
+.tx-details {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.tx-name {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.tx-val {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+/* Main Central Floating Card */
+.floating-card {
+    position: relative;
+    z-index: 10;
+    width: 320px;
+    background: linear-gradient(135deg, rgba(0, 191, 255, 0.1) 0%, rgba(138, 43, 226, 0.1) 100%);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 32px;
+    padding: 40px;
+    text-align: center;
+    box-shadow:
+        0 25px 50px -12px rgba(0, 0, 0, 0.5),
+        inset 0 0 40px rgba(138, 43, 226, 0.2);
+    transform: translateY(0);
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), inset 0 0 40px rgba(138, 43, 226, 0.2);
+    }
+
+    50% {
+        transform: translateY(-15px);
+        box-shadow: 0 35px 60px -15px rgba(0, 0, 0, 0.6), inset 0 0 40px rgba(138, 43, 226, 0.25);
+    }
+
+    100% {
+        transform: translateY(0px);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), inset 0 0 40px rgba(138, 43, 226, 0.2);
+    }
+}
+
+.card-top-highlight {
+    position: absolute;
+    top: 0;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+}
+
+.card-label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.card-amount {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1;
+    margin-bottom: 24px;
+    letter-spacing: -1.5px;
+}
+
+.card-sub-label {
+    display: block;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.3);
+}
+
+/* Responsive Floating Card */
+@media (max-width: 992px) {
+    .bg-element {
+        display: none;
+        /* Hide background widgets on smaller screens to prevent overlap */
+    }
+
+    .floating-card-wrapper {
+        margin-top: 40px;
+    }
+}
+
+@media (max-width: 480px) {
+    .floating-card {
+        width: 100%;
+        max-width: 300px;
+        padding: 32px 24px;
+    }
+
+    .card-amount {
+        font-size: 2.8rem;
+    }
+}

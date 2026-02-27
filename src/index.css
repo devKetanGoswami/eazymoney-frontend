@@ -1,0 +1,241 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --navy-bg: #030514;
+  --container-bg: rgba(12, 18, 43, 0.45);
+  --container-border: rgba(255, 255, 255, 0.06);
+
+  --orb-purple: #8A2BE2;
+  --orb-pink: #FF69B4;
+  --orb-blue: #00BFFF;
+  --orb-indigo: #4B0082;
+
+  --text-primary: #FFFFFF;
+  --text-secondary: rgba(255, 255, 255, 0.75);
+  --text-muted: rgba(255, 255, 255, 0.45);
+
+  --font-main: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Soft layered shadow system for depth */
+  --shadow-layered:
+    0 2px 4px rgba(0, 0, 0, 0.1),
+    0 8px 16px rgba(0, 0, 0, 0.2),
+    0 24px 48px rgba(0, 0, 0, 0.4),
+    inset 0 1px 1px rgba(255, 255, 255, 0.15);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--navy-bg);
+  color: var(--text-primary);
+  min-height: 100vh;
+  width: 100vw;
+  overflow-x: hidden;
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle grain noise overlay - refined for premium feel */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.04;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  z-index: 50;
+}
+
+/* Background Orbs */
+.bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(140px);
+  z-index: -1;
+  opacity: 0.8;
+}
+
+.orb-top {
+  top: -10%;
+  right: 15%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, var(--orb-purple) 0%, var(--orb-pink) 100%);
+}
+
+.orb-bottom {
+  bottom: -15%;
+  left: 5%;
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, var(--orb-blue) 0%, var(--orb-indigo) 100%);
+}
+
+/* Edge Vignette */
+.vignette {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  box-shadow: inset 0 0 150px rgba(3, 5, 20, 0.9);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Main Container */
+.main-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 16px;
+  /* Dramatic reduction from 40px */
+}
+
+.main-container {
+  position: relative;
+  width: 100%;
+  max-width: 1560px;
+  min-height: 94vh;
+  background: var(--container-bg);
+  backdrop-filter: blur(48px);
+  -webkit-backdrop-filter: blur(48px);
+  border: 1px solid var(--container-border);
+  border-radius: 24px;
+  padding: 32px 48px;
+  box-shadow: var(--shadow-layered);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 10;
+}
+
+/* Global Glass Panel Utilities */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: var(--shadow-layered);
+  border-radius: 24px;
+}
+
+/* Central Glow for Balance Card */
+.center-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(138, 43, 226, 0.4) 0%, rgba(0, 191, 255, 0.2) 50%, transparent 80%);
+  filter: blur(80px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Responsive Layout */
+@media (max-width: 768px) {
+  .main-wrapper {
+    padding: 20px 16px;
+  }
+
+  .main-container {
+    padding: 24px 20px;
+    border-radius: 24px;
+    min-height: auto;
+  }
+
+  .orb-top {
+    width: 300px;
+    height: 300px;
+    top: -5%;
+    right: -10%;
+  }
+
+  .orb-bottom {
+    width: 400px;
+    height: 400px;
+    bottom: -5%;
+    left: -10%;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-wrapper {
+    padding: 12px 10px;
+  }
+
+  .main-container {
+    padding: 20px 16px;
+  }
+}
+
+/* Developer Watermark */
+.developer-watermark {
+  position: fixed;
+  bottom: 16px;
+  right: 24px;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  opacity: 0.3;
+  pointer-events: none;
+  font-family: monospace;
+  z-index: 1000;
+  transition: opacity 0.3s ease;
+}
+
+.developer-watermark:hover {
+  opacity: 0.8;
+}
+
+/* --- Micro-Interactions Upgrade --- */
+
+/* Floating Animation Utility */
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Scroll Reveal Classes */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  will-change: opacity, transform;
+}
+
+.reveal-on-scroll.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
